@@ -1,4 +1,4 @@
-# DynamicBackpacks — Complete Documentation
+# DynamicBackpacks - Complete Documentation
 ---
 
 ## Table of Contents
@@ -10,8 +10,8 @@
 5. [Crafting Recipes](#crafting-recipes)
 6. [Commands](#commands)
 7. [Permissions](#permissions)
-8. [Configuration — config.yml](#configuration--configyml)
-9. [Configuration — backpacks.yml](#configuration--backpacksyml)
+8. [Configuration - config.yml](#configuration--configyml)
+9. [Configuration - backpacks.yml](#configuration--backpacksyml)
 10. [Loot Integration](#loot-integration)
 11. [Admin Guide](#admin-guide)
 12. [Anti-Dupe System](#anti-dupe-system)
@@ -22,9 +22,9 @@
 
 ## Overview
 
-DynamicBackpacks adds a fully progression-based backpack system to your server. Players can craft backpacks that range from a single row of storage all the way up to a full double chest, and every item backpack is a real physical item with a unique identifier tracked in a SQLite database — so contents are never lost, even if the item itself is destroyed.
+DynamicBackpacks adds a fully progression-based backpack system to your server. Players can craft backpacks that range from a single row of storage all the way up to a full double chest, and every item backpack is a real physical item with a unique identifier tracked in a SQLite database, so contents are never lost, even if the item itself is destroyed.
 
-There are two backpack modes available. Item backpacks are physical player head items that players can craft, trade, and carry in their inventory. Command backpacks are personal storage slots tied to a player's account and opened with a simple slash command — no item required. Both modes can run simultaneously, or either one can be disabled entirely depending on your server's needs.
+There are two backpack modes available. Item backpacks are physical player head items that players can craft, trade, and carry in their inventory. Command backpacks are personal storage slots tied to a player's account and opened with a simple slash command, no item required. Both modes can run simultaneously, or either one can be disabled entirely depending on your server's needs.
 
 The plugin is designed to work identically on both Spigot and Paper for all versions from 1.21 through 1.21.11, using only the standard Bukkit API throughout.
 
@@ -42,13 +42,13 @@ If you are running Paper, make sure you are using the shadowJar build of the plu
 
 ### Item Backpacks
 
-An item backpack is a craftable player head item. Right-clicking the item anywhere — in your hand, in your hotbar, or inside any inventory slot — opens a chest GUI sized to the tier. The item carries a hidden unique identifier stored in its persistent data, which is how the plugin associates it with a saved inventory in the database. Stack size is permanently forced to 1.
+An item backpack is a craftable player head item. Right-clicking the item anywhere, in your hand, in your hotbar, or inside any inventory slot, opens a chest GUI sized to the tier. The item carries a hidden unique identifier stored in its persistent data, which is how the plugin associates it with a saved inventory in the database. Stack size is permanently forced to 1.
 
-Item backpacks can be passed between players, placed in chests, and traded. If an item backpack is destroyed (thrown into lava, blown up by a creeper, etc.), the data is not deleted — an admin can restore it to any player using the `/dbp restore` command as long as they know the backpack's UUID.
+Item backpacks can be passed between players, placed in chests, and traded. If an item backpack is destroyed (thrown into lava, blown up by a creeper, etc.), the data is not deleted, an admin can restore it to any player using the `/dbp restore` command as long as they know the backpack's UUID.
 
 ### Command Backpacks
 
-Command backpacks are account-bound storage slots opened with `/bp <slot>`. There are up to 10 slots per player and each slot has a configurable tier set in `config.yml`. These are not items — they cannot be dropped, traded, or destroyed. Think of them as permanent bank slots attached to the player's account.
+Command backpacks are account-bound storage slots opened with `/bp <slot>`. There are up to 10 slots per player and each slot has a configurable tier set in `config.yml`. These are not items, they cannot be dropped, traded, or destroyed. Think of them as permanent bank slots attached to the player's account.
 
 The slot number a player can access is controlled individually by permission, so you can grant players access to only the slots you want. Each slot independently stores its own set of items in the database.
 
@@ -73,9 +73,9 @@ Each tier has its own unique player head texture so players can immediately iden
 
 ## Crafting Recipes
 
-All recipes use a standard 3×3 crafting table layout. The upgrade system means every recipe (except Tier 1) requires the previous tier's backpack in the center slot. When you craft an upgrade, the contents of the old backpack are automatically transferred into the new one — nothing is lost.
+All recipes use a standard 3×3 crafting table layout. The upgrade system means every recipe (except Tier 1) requires the previous tier's backpack in the center slot. When you craft an upgrade, the contents of the old backpack are automatically transferred into the new one, nothing is lost.
 
-**Tier 1 — 8x Leather surrounding a Chest**
+**Tier 1 - 8x Leather surrounding a Chest**
 ```
 L L L
 L C L
@@ -83,7 +83,7 @@ L L L
 ```
 `L` = Leather, `C` = Chest
 
-**Tier 2 — 8x Iron Ingots surrounding a Tier 1 Backpack**
+**Tier 2 - 8x Iron Ingots surrounding a Tier 1 Backpack**
 ```
 I I I
 I B I
@@ -91,7 +91,7 @@ I I I
 ```
 `I` = Iron Ingot, `B` = Tier 1 Backpack
 
-**Tier 3 — 8x Gold Ingots surrounding a Tier 2 Backpack**
+**Tier 3 - 8x Gold Ingots surrounding a Tier 2 Backpack**
 ```
 G G G
 G B G
@@ -99,7 +99,7 @@ G G G
 ```
 `G` = Gold Ingot, `B` = Tier 2 Backpack
 
-**Tier 4 — Diamonds at corners, Leather on edges, Tier 3 Backpack in center**
+**Tier 4 - Diamonds at corners, Leather on edges, Tier 3 Backpack in center**
 ```
 D L D
 L B L
@@ -107,7 +107,7 @@ D L D
 ```
 `D` = Diamond, `L` = Leather, `B` = Tier 3 Backpack
 
-**Tier 5 — Emeralds at corners, Iron Ingots on edges, Tier 4 Backpack in center**
+**Tier 5 - Emeralds at corners, Iron Ingots on edges, Tier 4 Backpack in center**
 ```
 E I E
 I B I
@@ -115,7 +115,7 @@ E I E
 ```
 `E` = Emerald, `I` = Iron Ingot, `B` = Tier 4 Backpack
 
-**Tier 6 — Netherite Ingots at corners, Gold Ingots on edges, Tier 5 Backpack in center**
+**Tier 6 - Netherite Ingots at corners, Gold Ingots on edges, Tier 5 Backpack in center**
 ```
 N G N
 G B G
@@ -227,7 +227,7 @@ The `dynamicbackpacks.admin` node is a parent that automatically grants all four
 
 | Permission | Description |
 |-----------|-------------|
-| `dynamicbackpacks.admin` | Parent — grants all admin sub-permissions |
+| `dynamicbackpacks.admin` | Parent, grants all admin sub-permissions |
 | `dynamicbackpacks.admin.view` | Use `/bp view <player> <slot>` |
 | `dynamicbackpacks.admin.give` | Use `/dbp give <player> <tier>` |
 | `dynamicbackpacks.admin.restore` | Use `/dbp restore <uuid> <player>` |
@@ -235,7 +235,7 @@ The `dynamicbackpacks.admin` node is a parent that automatically grants all four
 
 ---
 
-## Configuration — config.yml
+## Configuration - config.yml
 
 Located at `plugins/DynamicBackpacks/config.yml`.
 
@@ -243,10 +243,10 @@ Located at `plugins/DynamicBackpacks/config.yml`.
 config-version: 2
 
 # Plugin mode controls which backpack systems are active.
-#   both    — item backpacks and command backpacks are both enabled
-#   item    — only physical item backpacks
-#   command — only command backpacks (/bp)
-#   off     — all backpack functionality disabled
+#   both    - item backpacks and command backpacks are both enabled
+#   item    - only physical item backpacks
+#   command - only command backpacks (/bp)
+#   off     - all backpack functionality disabled
 mode: both
 
 database:
@@ -277,7 +277,7 @@ inventory:
 
 ---
 
-## Configuration — backpacks.yml
+## Configuration - backpacks.yml
 
 Located at `plugins/DynamicBackpacks/backpacks.yml`. This file controls all per-tier settings including storage size, display name, textures, crafting recipes, and loot table injection.
 
@@ -285,31 +285,31 @@ Located at `plugins/DynamicBackpacks/backpacks.yml`. This file controls all per-
 
 Each tier block lives under `tiers.<number>:` and supports the following fields:
 
-**enabled** (boolean, default `true`) — Set to `false` to completely disable a tier. Disabled tiers are excluded from the recipe registry, cannot be given via `/dbp give`, and cannot be opened. This is a clean on/off for individual tiers without having to delete the configuration block.
+**enabled** (boolean, default `true`) - Set to `false` to completely disable a tier. Disabled tiers are excluded from the recipe registry, cannot be given via `/dbp give`, and cannot be opened. This is a clean on/off for individual tiers without having to delete the configuration block.
 
-**rows** (integer, 1–6) — Number of inventory rows. Each row is 9 slots. Tier 1 defaults to 1 row (9 slots) and Tier 6 defaults to 6 rows (54 slots).
+**rows** (integer, 1–6) - Number of inventory rows. Each row is 9 slots. Tier 1 defaults to 1 row (9 slots) and Tier 6 defaults to 6 rows (54 slots).
 
-**display-name** (string) — The item display name shown when hovering over the backpack. Supports legacy `&` color codes (e.g., `&6Tier 1 Backpack` for gold text).
+**display-name** (string) - The item display name shown when hovering over the backpack. Supports legacy `&` color codes (e.g., `&6Tier 1 Backpack` for gold text).
 
-**texture** (string) — A Base64-encoded Minecraft skin value used to texture the player head. You can grab these from sites like [minecraft-heads.com](https://minecraft-heads.com) — copy the value from the "Value" field under "Minecraft-URL". The six default textures are distinct leather-to-netherite themed backpack heads.
+**texture** (string) - A Base64-encoded Minecraft skin value used to texture the player head. You can grab these from sites like [minecraft-heads.com](https://minecraft-heads.com) - copy the value from the "Value" field under "Minecraft-URL". The six default textures are distinct leather-to-netherite themed backpack heads.
 
 ### Crafting Options
 
 Under `crafting:` for each tier:
 
-**enabled** (boolean) — Toggle whether this tier's recipe is registered. Disabling it removes the recipe from the server's recipe book.
+**enabled** (boolean) - Toggle whether this tier's recipe is registered. Disabling it removes the recipe from the server's recipe book.
 
-**shape** (list of 3 strings) — Standard 3×3 crafting grid. Each string is exactly 3 characters wide.
+**shape** (list of 3 strings) - Standard 3×3 crafting grid. Each string is exactly 3 characters wide.
 
-**ingredients** (map) — Maps each character in the shape to a material name. Use standard Bukkit material names (e.g., `LEATHER`, `DIAMOND`, `GOLD_INGOT`). To reference another backpack tier as an ingredient, use the special key `TIER_N_BACKPACK` where `N` is the tier number (e.g., `TIER_1_BACKPACK`).
+**ingredients** (map) - Maps each character in the shape to a material name. Use standard Bukkit material names (e.g., `LEATHER`, `DIAMOND`, `GOLD_INGOT`). To reference another backpack tier as an ingredient, use the special key `TIER_N_BACKPACK` where `N` is the tier number (e.g., `TIER_1_BACKPACK`).
 
 ### Loot Options
 
 Under `loot:` for each tier, there is one entry for every supported structure type. Each entry takes:
 
-**enabled** (boolean) — Whether this tier can appear in this structure's loot chest.
+**enabled** (boolean) - Whether this tier can appear in this structure's loot chest.
 
-**chance** (integer, 0–100) — Percentage chance per chest generation event.
+**chance** (integer, 0–100) - Percentage chance per chest generation event.
 
 Both fields must be set for a location to be active. If `enabled` is `false`, the entry is ignored regardless of the chance value.
 
@@ -339,7 +339,7 @@ Tier 1 and Tier 2 are configured to appear in common overworld structures (dunge
 
 Tier 3 starts appearing in mid-tier structures like nether fortresses, ancient city, and later overworld dungeons, dropping out of village loot entirely.
 
-Tier 4 only appears in high-effort structures — woodland mansions, ancient city, bastion treasure, end city, and select trial chambers.
+Tier 4 only appears in high-effort structures, woodland mansions, ancient city, bastion treasure, end city, and select trial chambers.
 
 Tier 5 is restricted to the most dangerous or remote locations: ancient city, end city, bastion treasure, trial reward chests.
 
@@ -361,7 +361,7 @@ The tier must be a number from 1 to 6 (or whatever range you have enabled). The 
 
 ### Restoring a Lost Backpack
 
-If a player loses their item backpack (dropped it in lava, fell into the void, a griefer blew it up), the contents and UUID remain intact in the database. To find the UUID, search the server console logs for `Created item backpack` for that player — the UUID is logged at creation time. You can also query the `item_backpacks` table directly if you have SQLite access.
+If a player loses their item backpack (dropped it in lava, fell into the void, a griefer blew it up), the contents and UUID remain intact in the database. To find the UUID, search the server console logs for `Created item backpack` for that player, the UUID is logged at creation time. You can also query the `item_backpacks` table directly if you have SQLite access.
 
 Once you have the UUID:
 
@@ -399,7 +399,7 @@ When a backpack is opened, the plugin registers the backpack's UUID and the open
 
 While an admin is viewing a player's command backpack, the owner of that slot receives a notification and cannot open it themselves until the admin closes the GUI.
 
-Any inventory interaction that would move a backpack item into an open backpack GUI is cancelled. This covers shift-clicking, dragging, and hotbar swapping — backpacks cannot be placed inside other backpacks.
+Any inventory interaction that would move a backpack item into an open backpack GUI is cancelled. This covers shift-clicking, dragging, and hotbar swapping, backpacks cannot be placed inside other backpacks.
 
 Backpack items cannot be placed in the helmet armor slot. The plugin catches both direct armor slot clicks and shift-click auto-equip attempts that would land a backpack in the helmet position.
 
@@ -415,14 +415,14 @@ All backpack data is stored in a SQLite database at `plugins/DynamicBackpacks/ba
 
 **command_backpacks** stores command backpack slots keyed by player UUID and slot number. The structure mirrors item_backpacks but uses a composite primary key of `(player_uuid, slot)` instead of a single UUID.
 
-The database file can be opened with any SQLite viewer (like DB Browser for SQLite) for manual inspection, backup, or migration. Deleting the database file will permanently erase all backpack contents — always back up the file before performing manual edits.
+The database file can be opened with any SQLite viewer (like DB Browser for SQLite) for manual inspection, backup, or migration. Deleting the database file will permanently erase all backpack contents, always back up the file before performing manual edits.
 
 ---
 
 ## Frequently Asked Questions
 
 **Why does the recipe preview in the crafting book show a Steve head instead of a backpack texture for the upgrade ingredient?**
-This is a known limitation of the Spigot/Paper recipe API in 1.21. The recipe ingredient for the "previous tier backpack" is matched by material type (PLAYER_HEAD) rather than by skin texture, since matching on exact item data would require each player to have the specific exact backpack item referenced, which is impossible at recipe registration time. The crafting still works correctly — any item backpack of the correct tier will match in the center slot.
+This is a known limitation of the Spigot/Paper recipe API in 1.21. The recipe ingredient for the "previous tier backpack" is matched by material type (PLAYER_HEAD) rather than by skin texture, since matching on exact item data would require each player to have the specific exact backpack item referenced, which is impossible at recipe registration time. The crafting still works correctly, any item backpack of the correct tier will match in the center slot.
 
 **Can players put shulker boxes inside backpacks?**
 By default, no. You can allow it by setting `inventory.allow-shulker-boxes: true` in `config.yml`.
@@ -440,4 +440,4 @@ Set `enabled: false` on that tier in `backpacks.yml` and run `/dbp reload`. The 
 The UUID is logged to console at item creation time. You can also open the `backpacks.db` file with a SQLite viewer and query the `item_backpacks` table, filtering by `owner_uuid` to find a specific player's backpacks.
 
 **Does this work on BungeeCord or Velocity networks?**
-The plugin stores data in a local SQLite file per server. If players switch between servers in a network, their data will not follow them since each server has its own database. For cross-server support you would need to replace the SQLite backend with a shared database (MySQL/MariaDB) — this is not currently built in but the `DatabaseManager` interface is designed to make that swap straightforward.
+The plugin stores data in a local SQLite file per server. If players switch between servers in a network, their data will not follow them since each server has its own database. For cross-server support you would need to replace the SQLite backend with a shared database (MySQL/MariaDB), this is not currently built in but the `DatabaseManager` interface is designed to make that swap straightforward.

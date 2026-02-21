@@ -1,10 +1,4 @@
 # DynamicBackpacks — Complete Documentation
-
-**Version:** 1.0.0
-**Supported Servers:** Paper & Spigot 1.21, 1.21.1, 1.21.3, 1.21.4, 1.21.11
-**Java:** 21+
-**Author:** Midnwave
-
 ---
 
 ## Table of Contents
